@@ -5,12 +5,12 @@ import { CATEGORIES, type Category } from '../config';
 import { PAGE_SIZE, categoryOf, getPosts } from '../lib/posts';
 interface Props { category: Category; page: number }
 const { category, page } = Astro.props;
-const { name, about } = CATEGORIES[category];
+const { name } = CATEGORIES[category];
 const posts = (await getPosts()).filter((p) => categoryOf(p) === category);
 const last = Math.ceil(posts.length / PAGE_SIZE);
 const href = (n: number) => (n === 1 ? `/${category}/` : `/${category}/page/${n}/`);
 ---
-<Base title={page > 1 ? `${name} ${page}` : name} description={about} category={category}>
+<Base title={page > 1 ? `${name} ${page}` : name} category={category}>
   <h1 class="sr">{name}</h1>
   <PostList posts={posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)} />
   {last > 1 && (

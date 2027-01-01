@@ -6,10 +6,10 @@ export const SITE = {
 };
 
 export const CATEGORIES = {
-  study: { name: 'Study', about: 'Notes on deep learning' },
-  papers: { name: 'Papers', about: 'Papers I read, taken apart' },
-  english: { name: 'English', about: 'Learning English one sentence at a time' },
-  etc: { name: 'Etc', about: 'Music, animals, cafes, and the rest' },
+  study: { name: 'Study' },
+  papers: { name: 'Papers' },
+  english: { name: 'English' },
+  etc: { name: 'Etc' },
 } as const;
 
 export type Category = keyof typeof CATEGORIES;
