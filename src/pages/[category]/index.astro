@@ -1,0 +1,8 @@
+---
+import CategoryList from '../../components/CategoryList.astro';
+import { CATEGORIES, type Category } from '../../config';
+export function getStaticPaths() {
+  return Object.keys(CATEGORIES).map((category) => ({ params: { category } }));
+}
+---
+<CategoryList category={Astro.params.category as Category} page={1} />

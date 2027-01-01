@@ -1,0 +1,17 @@
+---
+import PostDate from './PostDate.astro';
+import { PAGE_SIZE, dateOf, labelOf, urlOf, type Post } from '../lib/posts';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+<ul class="posts" style={`--rows: ${PAGE_SIZE}`}>
+  {posts.map((post) => (
+    <li>
+      <a class="row" href={urlOf(post)}>
+        <PostDate date={dateOf(post)} />
+        <span class="title">{labelOf(post)}{post.data.draft && ' (초안)'}</span>
+      </a>
+    </li>
+  ))}
+  {posts.length === 0 && <li class="empty" lang="en">No posts yet</li>}
+</ul>

@@ -1,0 +1,26 @@
+{
+  "name": "research-blog",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "new": "node scripts/new.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/ibm-plex-sans-kr": "^6.0.1",
+    "astro": "^7.5.6",
+    "katex": "^0.19.6",
+    "rehype-katex": "^7.0.1",
+    "remark-cjk-friendly": "^2.3.6",
+    "remark-math": "^6.0.0"
+  },
+  "overrides": {
+    "katex": "$katex"
+  }
+}

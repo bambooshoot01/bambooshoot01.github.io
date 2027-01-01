@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base>
+  <h1 class="sr">{SITE.title}</h1>
+  <p class="motto" lang="en">{SITE.motto.map((line) => <><span>{line}</span>{' '}</>)}</p>
+</Base>

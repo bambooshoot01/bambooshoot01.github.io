@@ -1,0 +1,13 @@
+---
+import CategoryList from '../../../components/CategoryList.astro';
+import { CATEGORIES, type Category } from '../../../config';
+import { PAGE_SIZE, categoryOf, getPosts } from '../../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return Object.keys(CATEGORIES).flatMap((category) => {
+    const last = Math.ceil(posts.filter((p) => categoryOf(p) === category).length / PAGE_SIZE);
+    return Array.from({ length: Math.max(0, last - 1) }, (_, i) => ({ params: { category, page: String(i + 2) } }));
+  });
+}
+---
+<CategoryList category={Astro.params.category as Category} page={Number(Astro.params.page)} />

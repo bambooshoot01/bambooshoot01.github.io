@@ -1,0 +1,51 @@
+---
+import '@fontsource/ibm-plex-sans-kr/400.css';
+import '@fontsource/ibm-plex-sans-kr/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import { CATEGORIES, SITE } from '../config';
+interface Props { title?: string; description?: string; category?: string }
+const { title, description = SITE.description, category } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      try {
+        const query = new URLSearchParams(location.search);
+        if (query.has('write')) {
+          if (query.get('write') === 'off') localStorage.removeItem('write');
+          else localStorage.setItem('write', '1');
+          history.replaceState(null, '', location.pathname + location.hash);
+        }
+        if (localStorage.getItem('write')) document.documentElement.classList.add('writer');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 바로가기</a>
+    <header class="site-header">
+      <a class="site-name" href="/">{SITE.title}</a>
+      <nav aria-label="분류" lang="en">
+        {Object.entries(CATEGORIES).map(([key, { name }]) => (
+          <a href={`/${key}/`} aria-current={category === key ? "page" : undefined}>{name}</a>
+        ))}
+        <a class="write" href={SITE.editor} target="_blank" rel="nofollow noopener">Write</a>
+      </nav>
+    </header>
+    <main id="main" class="sheet"><slot /></main>
+  </body>
+</html>

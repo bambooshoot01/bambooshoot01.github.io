@@ -1,0 +1,38 @@
+---
+import 'katex/dist/katex.min.css';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { categoryOf, getPosts, titleOf } from '../../lib/posts';
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => {
+    const [category, ...rest] = post.id.split('/');
+    return { params: { category, slug: rest.join('/') }, props: { post } };
+  });
+}
+const { post } = Astro.props;
+const { description, paper, pairs, cover, coverAlt } = post.data;
+const title = titleOf(post);
+const category = categoryOf(post);
+const { Content } = await render(post);
+---
+<Base title={title} description={description || undefined} category={category}>
+  <article class="post">
+    <header class="page-head">
+      <h1 lang={category === 'english' ? 'en' : undefined}>{title}</h1>
+      {description && <p>{description}</p>}
+      {paper && (
+        <dl class="paper">
+          <div><dt>논문</dt><dd lang="en">{paper.url ? <a href={paper.url}>{paper.title || paper.url}</a> : paper.title}</dd></div>
+          {paper.authors && <div><dt>저자</dt><dd lang="en">{paper.authors}</dd></div>}
+          {paper.venue && <div><dt>발표</dt><dd lang="en">{paper.venue}</dd></div>}
+        </dl>
+      )}
+      {cover && <Image class="cover" src={cover} alt={coverAlt} widths={[480, 960, 1440]} sizes="(max-width: 760px) 100vw, 720px" />}
+    </header>
+    {pairs.map(({ sentence, meaning }) => (
+      <div class="pair"><p class="sentence" lang="en">{sentence}</p><p>{meaning}</p></div>
+    ))}
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

@@ -1,0 +1,7 @@
+---
+import { formatDate } from '../lib/posts';
+interface Props { date: Date }
+const { date } = Astro.props;
+const [year, ...rest] = formatDate(date).split('.');
+---
+<time datetime={date.toISOString()}><span class="year">{year}.</span>{rest.join('.')}</time>
