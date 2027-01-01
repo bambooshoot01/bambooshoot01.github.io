@@ -1,6 +1,6 @@
 export const SITE = {
   title: 'Drey',
-  description: 'AI 정렬을 연구하는 대학원생의 기록',
+  description: 'bambooshoot01 님의 블로그',
   motto: ['A squirrel', 'builds its nest', 'one twig', 'at a time.'],
   editor: 'https://app.pagescms.org/github/bambooshoot01/bambooshoot01.github.io',
 };
